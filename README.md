@@ -4,8 +4,13 @@
 knowledge a legal team already has, made portable, auditable, and safe to hand
 to an LLM.**
 
-> **OPF 1.0 (stable)** · document shape `opf_version` **0.6** · `digest_version` **5** ·
+> **Specification 2.0 (stable)** · document shape `opf_version` **0.6** · `digest_version` **5** ·
 > Apache-2.0 (schemas & code) + CC-BY-4.0 (spec text)
+
+**Two version numbers, on purpose:** the specification is versioned together
+with the reference engine (spec 2.0 = `playbook-engine` 2.0), while every
+document carries `opf_version` "0.6", a frozen shape that a validator checks
+exactly.
 
 Every legal team already knows what it will accept. That knowledge lives in the
 one place nobody can query: years of redlines, tracked changes, and signed PDFs.
@@ -79,7 +84,7 @@ give.**
 
 ---
 
-## What's already built
+## Ecosystem
 
 OPF isn't a paper standard. There's a working, end-to-end ecosystem around it:
 
@@ -97,24 +102,48 @@ OPF isn't a paper standard. There's a working, end-to-end ecosystem around it:
   the [changelog](CHANGELOG.md).
 
 - **[`playbook-engine`](https://github.com/contract-opf/playbook-engine)** — the
-  reference **compiler**. Point it at a folder of negotiated agreements (the
+  reference **compiler** and the Claude Code skill that drives it. Point it at a folder of negotiated agreements (the
   signed copy plus the drafts exchanged along the way) and it compiles a
   validated OPF playbook — deterministic alignment plus LLM judgment, every
   statement cited. Runs from a Claude Code skill or Docker; there's a
   **one-minute, no-API-key quickstart** over a synthetic corpus.
 
 - **[`contract-toaster`](https://github.com/contract-opf/contract-toaster)** —
-  a reference **consumer**. An LLM-assisted reviewer that executes an OPF
+  an open-source reference **consumer**. An LLM-assisted reviewer that executes an OPF
   playbook against a counterparty's draft and returns **ACCEPT** or a
   tracked-changes redline with footnoted rationale.
 
 - **[`playbooks`](https://github.com/contract-opf/playbooks)**
-  — a real, browsable playbook compiled from negotiated
-  educational-affiliation agreements and published pseudonymized as a
-  pedagogical example. Every position cites real observations.
+  — the published example: a real, browsable OPF 0.6 playbook compiled from
+  negotiated educational-affiliation agreements with `playbook-engine` 2.0.0
+  and published pseudonymized. Every position cites real observations.
   **[See it rendered →](https://contract-opf.github.io/playbooks/)**
-  *(The published example is still the OPF 0.3 compile; a 0.6 refresh is
-  pending sign-off under that repo's publication policy.)*
+
+---
+
+## Validate a playbook
+
+With the reference engine, which checks the schema **and** the normative rules
+a document can show on its own (citations resolve, ids are unique, the Posture
+does not soften the Floor, the digest is consistent):
+
+```sh
+pip install playbook-engine
+playbook validate playbook.opf.json
+```
+
+With any JSON Schema tool, e.g.
+[`check-jsonschema`](https://github.com/python-jsonschema/check-jsonschema):
+
+```sh
+pip install check-jsonschema
+check-jsonschema --schemafile schema/playbook.schema-0.6.json playbook.opf.json
+```
+
+Schema validation alone checks the shape only. It does not cover the
+normative rules in [`OPF-SPEC.md`](OPF-SPEC.md) (§10); an independent
+implementation shows it meets them by reproducing the
+[conformance vectors](conformance/0.6/).
 
 ---
 
@@ -199,17 +228,19 @@ opf/
 ├── OPF-SPEC.md                      # the normative specification (CC-BY-4.0)
 ├── CHANGELOG.md                     # spec changelog, with the current sha256 pins
 ├── LICENSE                          # Apache-2.0
+├── NOTICE                           # copyright and third-party attribution (CUAD)
 ├── schema/
 │   ├── playbook.schema-0.6.json     # current — OPF 0.6 / digest_version 5
 │   ├── clause-tree.schema.json      # the compiler's intermediate clause tree (not OPF)
 │   └── retired/                     # OPF 0.1–0.3, retired 2026-10-07 (kept for history)
 ├── conformance/
 │   ├── README.md                    # what the vectors define and how to use them
-│   └── 0.6/                         # manifest.json + 14 {input, expected} vectors
+│   └── 0.6/                         # manifest.json + 15 {input, expected} vectors
 └── taxonomy/                        # the clause taxonomies the reference compiler ships
 ```
 
-Every file except this README and [`schema/README.md`](schema/README.md) is
+Every file except this README, [`schema/README.md`](schema/README.md),
+`LICENSE` and `NOTICE` is
 **byte-vendored** from the reference implementation's `spec/` and
 `docs/OPF-SPEC.md`, where the canonical `$id`s resolve. Paths inside the
 vendored text (`playbook_engine/…`, `tests/…`, `docs/…`) refer to
@@ -218,7 +249,7 @@ vendored text (`playbook_engine/…`, `tests/…`, `docs/…`) refer to
 | File | sha256 |
 |---|---|
 | `schema/playbook.schema-0.6.json` | `b2a925811fd661c5d7c11eaa768444fa63764b479c34fff9a50187c580668bf2` |
-| `conformance/0.6/` (manifest.json + vectors/*.json, concatenated) | `c5e3828e7d59c961aca2d633b390b3ea536902e7818efe0dd778a0916cf8be96` |
+| `conformance/0.6/` (manifest.json + vectors/*.json, concatenated) | `453c3d3cfacb90578c7b289580169dba3645ba1ee6713417fe0e50c138e16c59` |
 
 These match the **Current pins** in [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -226,8 +257,9 @@ These match the **Current pins** in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Status & roadmap
 
-The spec text is **OPF 1.0 (stable)**: a stability commitment, not a shape
-change. The one current document shape is **`opf_version` 0.6** with
+The spec text is **version 2.0 (stable)**, released with `playbook-engine`
+2.0.0 and vendored here from 2.1.0 (which added the §3.7 item 5 signer
+SHOULDs and no shape change). The one current document shape is **`opf_version` 0.6** with
 **`digest_version` 5**; the reference engine reads and writes exactly that.
 
 - **Retirement (2026-10-07).** With no installed consumer to stay compatible
@@ -238,7 +270,7 @@ change. The one current document shape is **`opf_version` 0.6** with
   published are kept unchanged under [`schema/retired/`](schema/retired/); 0.4
   and 0.5 never left the reference engine and live in its git history. A
   document in a retired format is not converted — re-compile it.
-- **Stability policy.** Within 1.x, a release may add an OPTIONAL field or an
+- **Stability policy.** Within one major version, a release may add an OPTIONAL field or an
   `x_*` extension, never a REQUIRED field, a removal, a retype or a changed
   meaning; such an additive change still ships as a new `opf_version`. Any new
   or changed MUST is recorded under `### Normative rule changes`.

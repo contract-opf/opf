@@ -1,0 +1,16 @@
+Open Playbook Format (OPF)
+Copyright (c) 2026 Athletes' Performance, Inc.
+
+This product includes material developed by Athletes' Performance, Inc.:
+the schemas, conformance vectors and taxonomies are licensed under the Apache
+License, Version 2.0 (see LICENSE), and the specification text (OPF-SPEC.md)
+is additionally licensed under the Creative Commons Attribution 4.0
+International License (CC-BY-4.0), https://creativecommons.org/licenses/by/4.0/
+
+--------------------------------------------------------------------------
+
+This repository includes clause-category names and descriptions derived from
+CUAD v1 (Contract Understanding Atticus Dataset), created by The Atticus Project
+(https://www.atticusprojectai.org/cuad), licensed under CC-BY-4.0
+(https://creativecommons.org/licenses/by/4.0/). Derived material appears in
+taxonomy/.
