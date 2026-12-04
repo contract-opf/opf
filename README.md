@@ -258,7 +258,8 @@ These match the **Current pins** in [`CHANGELOG.md`](CHANGELOG.md).
 ## Status & roadmap
 
 The spec text is **version 2.0 (stable)**, released with `playbook-engine`
-2.0.0. The one current document shape is **`opf_version` 0.6** with
+2.0.0 and vendored here from 2.1.0 (which added the §3.7 item 5 signer
+SHOULDs and no shape change). The one current document shape is **`opf_version` 0.6** with
 **`digest_version` 5**; the reference engine reads and writes exactly that.
 
 - **Retirement (2026-10-07).** With no installed consumer to stay compatible

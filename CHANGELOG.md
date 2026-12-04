@@ -32,6 +32,21 @@ digest the engine builds.
 
 ## History
 
+### 2026-12-04 — engine 2.1.0: §3.7 item 5 (Q4 signer) and §4 alias-length counting
+
+No schema file or conformance vector changes; `opf_version` stays "0.6" and
+`digest_version` stays "5". Two normative text changes, both listed in the
+root `CHANGELOG.md` under `### Normative rule changes`:
+
+- §3.7 item 5: a producer SHOULD NOT write a Posture-interview Q4 hard line
+  without a named signer (the reference engine refuses), and a validator
+  SHOULD warn on an interview-attributed Floor line whose `id` the recorded
+  Q4 answer does not promote. Both are SHOULDs, so no MUST changes within
+  0.6 (§11): every 0.6 document that validated before still validates, and
+  a consumer has nothing to change.
+- §4: the SHOULD-warn on a text longer than its one cited `char_span` counts
+  each `Counterparty-<n>` alias as one character.
+
 ### 2026-11-03 — engine 2.0.0: QA sweep rule changes under OPF 0.6
 
 No schema file changes; `opf_version` stays "0.6" and `digest_version` stays
